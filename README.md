@@ -12,9 +12,10 @@ This repo is the lab guide and local tooling layer. The actual GitOps and applic
 1. Prepare `kubectl` and connect it to the K3s cluster.
 2. Install Argo CD into the `argocd` namespace.
 3. Access the Argo CD web UI through port forwarding.
-4. Bootstrap the GitOps root application.
-5. Deploy and inspect the sample applications.
-6. Configure a Kubernetes pull secret for private GHCR images.
+4. Configure external Argo CD access through Ingress.
+5. Bootstrap the GitOps root application.
+6. Deploy and inspect the sample applications.
+7. Configure a Kubernetes pull secret for private GHCR images.
 
 ## Prerequisites
 
@@ -49,6 +50,18 @@ Open the Argo CD UI at <https://localhost:8080>:
 
 ```shell
 ./scripts/port-forward-argocd.sh
+```
+
+Configure external Argo CD access through K3s Traefik:
+
+```shell
+./scripts/apply-argocd-ingress.sh
+```
+
+Then open:
+
+```text
+http://argocd.k3s.dgkim.net
 ```
 
 Bootstrap the GitOps root application:
@@ -87,9 +100,10 @@ Do not commit `.env` or GitHub tokens.
 
 - [Connect kubectl to K3s](docs/01-kubectl-k3s.md)
 - [Install Argo CD](docs/02-install-argocd.md)
-- [Bootstrap GitOps](docs/03-bootstrap-gitops.md)
-- [Private GHCR images](docs/04-private-ghcr-image.md)
-- [Next study topics](docs/05-next-study-topics.md)
+- [Expose Argo CD with Ingress](docs/03-expose-argocd-ingress.md)
+- [Bootstrap GitOps](docs/04-bootstrap-gitops.md)
+- [Private GHCR images](docs/05-private-ghcr-image.md)
+- [Next study topics](docs/06-next-study-topics.md)
 
 ## Repository model
 
