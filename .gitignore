@@ -1,0 +1,7 @@
+.env
+*.log
+*.tmp
+tmp/
+.DS_Store
+kubeconfig*
+*.kubeconfig
